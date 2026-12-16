@@ -1,7 +1,28 @@
+# Secrets
 token
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Tailscale state and downloaded binaries
 state/
-tmp/
-tailscale_*.tgz
 tailscale_*/
+tailscale_*.tgz
+
+# Runtime data
+logs/
+tmp/
+workspace/
+*.pid
+*.sock
+
+# Python / OS
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db

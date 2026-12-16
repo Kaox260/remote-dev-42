@@ -1,0 +1,11 @@
+À la racine du dépôt :
+1. Remplacer server.py par server.py fourni.
+2. Ajouter monitor.py.
+3. Remplacer .gitignore par .gitignore fourni.
+4. Ajouter le contenu de README-logs-jobs.md dans README.md.
+5. Modifier setup.sh pour copier aussi monitor.py dans le dossier d'installation.
+6. Ne jamais écraser token, state/, workspace/ ni logs/.
+7. Le nouveau server.py doit être chargé par un redémarrage contrôlé de la seule API.
+   Ne pas arrêter tailscaled et ne pas supprimer state/.
+8. Les jobs sont persistés sur disque, mais les threads de jobs actifs ne survivent pas
+   à un arrêt brutal de l'API : prévoir un redémarrage contrôlé sans tâches en cours.
