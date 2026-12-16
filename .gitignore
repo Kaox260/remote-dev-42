@@ -1,0 +1,7 @@
+token
+state/
+tmp/
+tailscale_*.tgz
+tailscale_*/
+__pycache__/
+*.pyc
