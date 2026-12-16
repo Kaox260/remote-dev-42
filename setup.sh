@@ -10,6 +10,10 @@ ARCHIVE="tailscale_${TAILSCALE_VERSION}_amd64.tgz"
 SOCKET="$PROJECT/state/tailscaled.sock"
 BIN_DIR="$PROJECT/tailscale_${TAILSCALE_VERSION}_amd64"
 
+for required in python3 git tmux; do
+  command -v "$required" >/dev/null || { echo "ERROR: $required is required and is not in PATH." >&2; exit 1; }
+done
+
 if [[ ! -d "$BASE" ]]; then
   echo "ERROR: $BASE does not exist. Set GOINFRE_ROOT to a writable persistent/work directory." >&2
   exit 1
@@ -82,7 +86,8 @@ sleep 1
 echo "RemoteDev42 started."
 echo "Tailscale status:"
 "$TS" --socket="$SOCKET" status || true
-echo "API: http://100.81.27.65:8765 (use your current Tailscale IPv4; do not assume this address on another PC)"
+CURRENT_IP=$("$TS" --socket="$SOCKET" ip -4 2>/dev/null | head -n 1 || true)
+echo "API: http://${CURRENT_IP:-<TAILSCALE_IP>}:8765"
 echo "Token file: $BASE_DIR/token"
 echo "Read token with: cat '$BASE_DIR/token'"
 echo "Logs: tmux attach -t remote42-ts | remote42-api | remote42-serve"
@@ -95,7 +100,6 @@ set -euo pipefail
 for session in remote42-serve remote42-api remote42-ts; do
   tmux has-session -t "$session" 2>/dev/null && tmux kill-session -t "$session" || true
 done
-"$(dirname "$0")/tailscale_1.106.6_amd64/tailscale" --socket="$(dirname "$0")/state/tailscaled.sock" serve reset >/dev/null 2>&1 || true
 echo "RemoteDev42 sessions stopped. Tailscale state files were retained."
 STOP
 chmod 700 "$PROJECT/stop.sh"
