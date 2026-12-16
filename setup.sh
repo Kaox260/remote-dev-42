@@ -57,6 +57,7 @@ FILES=(
     README.md
     CLAUDE.md
     .gitignore
+    monitor.py
 )
 
 echo
