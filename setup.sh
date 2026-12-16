@@ -24,10 +24,12 @@ if [[ ! -w "$BASE" ]]; then
 fi
 
 mkdir -p "$PROJECT" "$PROJECT/state" "$PROJECT/tmp" "$PROJECT/workspace"
-cp "$(dirname "$0")/server.py" "$PROJECT/server.py"
-cp "$(dirname "$0")/setup.sh" "$PROJECT/setup.sh"
-cp "$(dirname "$0")/README.md" "$PROJECT/README.md"
-cp "$(dirname "$0")/CLAUDE.md" "$PROJECT/CLAUDE.md"
+SOURCE_DIR="$(cd "$(dirname "$0")" && pwd)"
+for file in server.py setup.sh README.md CLAUDE.md; do
+  if [[ "$SOURCE_DIR/$file" != "$PROJECT/$file" ]]; then
+    cp "$SOURCE_DIR/$file" "$PROJECT/$file"
+  fi
+done
 chmod 700 "$PROJECT" "$PROJECT/state"
 
 if [[ ! -x "$BIN_DIR/tailscaled" || ! -x "$BIN_DIR/tailscale" ]]; then

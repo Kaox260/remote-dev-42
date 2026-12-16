@@ -7,6 +7,7 @@ No shell=True and no arbitrary shell command endpoint.
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
+import hmac
 import os
 import shutil
 import subprocess
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _authorized(self):
         supplied = self.headers.get("Authorization", "")
-        return supplied.startswith("Bearer ") and supplied[7:] == TOKEN
+        return supplied.startswith("Bearer ") and hmac.compare_digest(supplied[7:], TOKEN)
 
     def _body(self):
         length = int(self.headers.get("Content-Length", "0"))
